@@ -1,11 +1,12 @@
-import { HStack, Image, Text } from "@chakra-ui/react";
+import { HStack, Image } from "@chakra-ui/react";
+import { ColorModeButton } from "@/components/ui/color-mode";
 import logo from "../assets/react.svg";
 
 export function NavBar() {
   return (
-    <HStack>
+    <HStack justifyContent={"space-between"} padding="10px">
       <Image src={logo} boxSize="60px" />
-      <Text>NavBar</Text>
+      <ColorModeButton />
     </HStack>
   );
 }
