@@ -11,9 +11,7 @@ interface Props {
 function GameCard({ game }: Props) {
   return (
     <Card.Root>
-      {game.background_image && (
-        <Image src={getCroppedImageUrl(game.background_image)} />
-      )}
+      <Image src={getCroppedImageUrl(game.background_image)} />
       <Card.Body>
         <Heading fontSize="xl">{game.name}</Heading>
         <HStack justifyContent="space-between">
