@@ -5,7 +5,6 @@ import {
   HStack,
   Image,
   List,
-  Listbox,
   Spinner,
 } from "@chakra-ui/react";
 import getCroppedImageUrl from "@/services/image-url";
