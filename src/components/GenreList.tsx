@@ -1,8 +1,12 @@
-import useGenres from "@/hooks/useGenres";
-import { HStack, Image, List, Spinner, Text } from "@chakra-ui/react";
+import useGenres, { type Genre } from "@/hooks/useGenres";
+import { Button, HStack, Image, List, Spinner } from "@chakra-ui/react";
 import getCroppedImageUrl from "@/services/image-url";
 
-function GenreList() {
+interface Props {
+  onSelectGenre: (genre: Genre) => void;
+}
+
+function GenreList({ onSelectGenre }: Props) {
   const { data, isLoading, error } = useGenres();
 
   if (error) return null;
@@ -19,7 +23,13 @@ function GenreList() {
               boxSize="32px"
               borderRadius={8}
             />
-            <Text fontSize="lg">{genre.name}</Text>
+            <Button
+              onClick={() => onSelectGenre(genre)}
+              variant="plain"
+              fontSize="lg"
+            >
+              {genre.name}
+            </Button>
           </HStack>
         </List.Item>
       ))}
