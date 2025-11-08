@@ -13,7 +13,7 @@ function GameCard({ game }: Props) {
     <Card.Root>
       <Image src={getCroppedImageUrl(game.background_image)} />
       <Card.Body>
-        <Heading fontSize="2xl">{game.name}</Heading>
+        <Heading fontSize="xl">{game.name}</Heading>
         <HStack justifyContent="space-between">
           <PlatfromIconList
             platforms={game.parent_platforms.map((p) => p.platform)}
